@@ -96,6 +96,7 @@ if __name__ == "__main__":
     asyncio.run(seed_database())
 
 from auth_utils import hash_password
+from datetime import datetime
 
 async def seed_admin():
     try:
@@ -109,5 +110,6 @@ async def seed_admin():
             "password": hash_password("Admin123!"),
             "created_at": datetime.utcnow()
         })
+        logger.info("Admin user seeded successfully")
     except Exception as e:
         logger.error(f"Error seeding admin: {e}")
